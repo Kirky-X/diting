@@ -15,6 +15,8 @@
     {"q": "代码库整体健康度怎么样？把所有检查都跑一遍", "expect": "trigger"},
     {"q": "帮我 review 这个 PR 的代码质量", "expect": "trigger", "mirror": "cangjie"},
     {"q": "扫描这个项目的 SQL 注入和硬编码密钥", "expect": "no", "owner": "tiangang"},
+    {"q": "review http 这段本地 API diff 的输入校验、权限及失败分支", "expect": "trigger"},
+    {"q": "对这组 HTTP 处理器做本地静态安全专项扫描", "expect": "no", "owner": "tiangang"},
     {"q": "发布前做一次安全检查，漏洞清单发我", "expect": "no", "owner": "tiangang"},
     {"q": "用 semgrep 扫一遍这个仓库的安全漏洞", "expect": "no", "owner": "tiangang"},
     {"q": "新项目初始化，把 pre-commit、CI 和安全审计都配上", "expect": "no", "owner": "pangu"},

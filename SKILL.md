@@ -33,6 +33,7 @@ Only read reference files needed for the selected mode — don't preload all thr
 | `review quality` | Quality | A | [commands/quality.md](references/commands/quality.md) |
 | `review architecture` | Architecture | A | [commands/architecture.md](references/commands/architecture.md) |
 | `review simplification` | Simplification | A | [commands/simplification.md](references/commands/simplification.md) |
+| `review http` / HTTP 防御性设计审查 | HTTP (API submode, read-only source review) | A | [commands/http.md](references/commands/http.md) |
 | `review api` | API | A | [commands/api.md](references/commands/api.md) |
 | `review database` | Database | A | [commands/database.md](references/commands/database.md) |
 | `review testing` | Testing | A | [commands/testing.md](references/commands/testing.md) |
@@ -58,7 +59,7 @@ Only read reference files needed for the selected mode — don't preload all thr
 
 **Fallback & Scope Confirmation**: Unknown mode / no args → Full Review. Vague request ("check this") → Ask: single file · PR diff · whole codebase. Missing target path → Ask, never fabricate. Before whole-codebase or batch scan, confirm target path + dimension list with user.
 
-**Specialist boundary**: `review security` and `review performance` are code-review dimensions for an explicitly scoped file or diff. Repository-wide vulnerability scanning belongs to Tiangang, profiling and optimization methodology to Ouyezi, and dependency health analysis to Dayv. A code-review dimension is not a substitute for one of these specialist processes.
+**Specialist boundary**: `review security` and `review performance` are code-review dimensions for an explicitly scoped file or diff. Repository-wide vulnerability scanning belongs to Tiangang, profiling and optimization methodology to Ouyezi, and dependency health analysis to Dayv. A code-review dimension is not a substitute for one of these specialist processes. Use `review http` only for the defensive design of a scoped local file or diff. Explicit HTTP security scans belong to Tiangang’s local static workflow; do not run both by default.
 
 **"Simplify this" Disambiguation** (Engine C's three modes share vocabulary — disambiguate by what user wants to do, not by keyword):
 
@@ -127,7 +128,7 @@ Apply Ladder ambiently per [simplicity/ladder.md](references/simplicity/ladder.m
 
 ## Reference Index
 
-Step 1's routing table already maps each request to its mode file (`commands/*.md` — Engine A's 16 dimension guides, `decay/*-guide.md`, `simplicity/*.md`) — read only the file your mode links to. This index lists only what the routing table does not cover:
+Step 1's routing table already maps each request to its mode file (`commands/*.md` — Engine A's dimension guides and HTTP submode, `decay/*-guide.md`, `simplicity/*.md`) — read only the file your mode links to. This index lists only what the routing table does not cover:
 
 ```
 references/

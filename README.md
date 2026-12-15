@@ -45,6 +45,7 @@ npx skills add Kirky-X/diting --agent claude-code -y
 ```text
 review src/auth/                  # 不带维度 → Full Review（三引擎合并报告）
 review security src/api/          # 单维度审查
+review http src/api/handler.py     # HTTP 防御性设计：仅读本地代码或 diff
 review pr 123                     # GitHub PR 审查编排
 这个代码库哪里腐化最严重？          # Engine B → Health Dashboard
 ```

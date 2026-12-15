@@ -46,6 +46,7 @@ Prerequisite: the skill is deployed to an agent skills directory; trigger it wit
 ```text
 review src/auth/                  # no dimension → Full Review (merged three-engine report)
 review security src/api/          # single-dimension review
+review http src/api/handler.py     # defensive HTTP design: local source or diff only
 review pr 123                     # GitHub PR review orchestration
 Where does this codebase decay the most?   # Engine B → Health Dashboard
 ```
@@ -93,7 +94,7 @@ diting/
 ├── SKILL.md                 # Entry: three-engine routing table + Full Review workflow
 ├── skill.json               # Metadata (v0.1.4, MIT)
 ├── references/
-│   ├── commands/            # Engine A: 16 dimension guides + pr-review orchestration
+│   ├── commands/            # Engine A: dimension guides, HTTP submode + pr-review orchestration
 │   ├── security|performance|quality|correctness|architecture|simplification/
 │   │                        # Engine A deep materials per dimension
 │   ├── decay/               # Engine B: risk definitions + 9 guides + common.md (Iron Law/config)

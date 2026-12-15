@@ -1,6 +1,6 @@
 # API Review
 
-REST/GraphQL API design review.
+REST/GraphQL API design review. For a scoped, read-only review of HTTP input handling, access controls and failure paths, use [HTTP defensive design review](http.md).
 
 ## Checklist
 
