@@ -58,6 +58,8 @@ Only read reference files needed for the selected mode — don't preload all thr
 
 **Fallback & Scope Confirmation**: Unknown mode / no args → Full Review. Vague request ("check this") → Ask: single file · PR diff · whole codebase. Missing target path → Ask, never fabricate. Before whole-codebase or batch scan, confirm target path + dimension list with user.
 
+**Specialist boundary**: `review security` and `review performance` are code-review dimensions for an explicitly scoped file or diff. Repository-wide vulnerability scanning belongs to Tiangang, profiling and optimization methodology to Ouyezi, and dependency health analysis to Dayv. A code-review dimension is not a substitute for one of these specialist processes.
+
 **"Simplify this" Disambiguation** (Engine C's three modes share vocabulary — disambiguate by what user wants to do, not by keyword):
 
 - Want **deletion checklist**, no code changes ("what can I delete", "is this over-engineered", "review for over-engineering") → Over-engineering Review/Audit. Report only, never edit code.

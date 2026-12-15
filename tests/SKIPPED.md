@@ -1,7 +1,7 @@
 # tests/SKIPPED.md — 未纳入自动化测试的脚本
 
-本目录为 diting 的离线冒烟测试套件（unittest，`python3 -m pytest tests -q` 可跑，
-无网络、无第三方依赖）。以下脚本**刻意不写自动化测试**，原因与替代验证方式记录如下。
+本目录为 diting 的离线测试套件。在仓库根目录运行
+`python3 -m unittest discover -s tests -q`；不联网、不依赖第三方包，但文件夹类测试需要可写的系统临时目录。以下脚本**刻意不写自动化测试**，原因与替代验证方式记录如下。
 
 ## scripts/install-skill.sh
 

@@ -196,6 +196,20 @@ class TestCli(unittest.TestCase):
         with open(out, encoding="utf-8") as f:
             self.assertIn("Code Review Report", f.read())
 
+    def test_mixed_valid_and_missing_targets_fail_without_partial_report(self):
+        target = self._write("q.py", "value = 1\n")
+        missing = os.path.join(self._tmp.name, "missing.py")
+        report = os.path.join(self._tmp.name, "report.json")
+        proc = subprocess.run(
+            [sys.executable, SCRIPT, target, missing, "--agents", "quality",
+             "--format", "json", "--output", report],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn(missing, proc.stderr)
+        self.assertFalse(os.path.exists(report))
+
     def test_no_supported_files_exits_one(self):
         proc = subprocess.run(
             [sys.executable, SCRIPT, os.path.join(self._tmp.name, "missing")],

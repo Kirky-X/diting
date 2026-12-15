@@ -1014,6 +1014,16 @@ async def main() -> None:
         ".cs",
     }
     target_files: List[str] = []
+    missing_targets = [
+        f for f in args.files if not (os.path.isfile(f) or os.path.isdir(f))
+    ]
+    if missing_targets:
+        for target in missing_targets:
+            print(f"Target is not a file or directory: {target}", file=sys.stderr)
+        if len(missing_targets) == len(args.files):
+            print("No supported source files found.", file=sys.stderr)
+        sys.exit(1)
+
     for f in args.files:
         if os.path.isfile(f):
             target_files.append(f)
